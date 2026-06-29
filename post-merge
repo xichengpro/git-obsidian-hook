@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -u
+
+RECORDER="${GIT_RECORDER_HOME:-$HOME/.config/git-recorder}/git-recorder.sh"
+
+if [ -x "$RECORDER" ]; then
+  "$RECORDER" post-merge || true
+fi
+
+GIT_DIR="$(git rev-parse --git-dir 2>/dev/null || true)"
+if [ -n "$GIT_DIR" ] && [ -x "$GIT_DIR/hooks/post-merge.local" ]; then
+  "$GIT_DIR/hooks/post-merge.local" "$@" || true
+fi

@@ -1,0 +1,9 @@
+{
+  "obsidianVault": "/Users/YOUR_NAME/Documents/Obsidian",
+  "rootDir": "Git Records",
+  "includeDiff": true,
+  "maxDiffLines": 300,
+  "repoNameStrategy": "directory",
+  "ignoreRepos": [],
+  "ignorePaths": []
+}

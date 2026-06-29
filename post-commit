@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -u
+
+RECORDER="${GIT_RECORDER_HOME:-$HOME/.config/git-recorder}/git-recorder.sh"
+
+if [ -x "$RECORDER" ]; then
+  "$RECORDER" post-commit || true
+fi
+
+# Optional per-repository hook extension.
+# Create .git/hooks/post-commit.local in a repository if you still need local behavior.
+GIT_DIR="$(git rev-parse --git-dir 2>/dev/null || true)"
+if [ -n "$GIT_DIR" ] && [ -x "$GIT_DIR/hooks/post-commit.local" ]; then
+  "$GIT_DIR/hooks/post-commit.local" || true
+fi
